@@ -1,5 +1,9 @@
 # Review budgets and benchmark disagreement in financial question answering
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25361711.svg)](https://doi.org/10.5281/zenodo.25361711)
+
+The computational release [v1.0.0](https://doi.org/10.5281/zenodo.25361711) is archived on Zenodo. Cite this version for the published analysis inputs.
+
 This repository reproduces analyses of financial question answering on FinQA and TAT-QA from derived data. The pre-specified follow-up comparison uses the adapted Qwen3-8B generator on 818 English questions in 151 recovered groups. Half the answers are referred for review. A further 182 prompts repeat a subset of the questions with Bengali substitutions. The ten configurations answer the same questions, so they do not provide 10,000 independent test cases.
 
 ## Reproduce the analysis
