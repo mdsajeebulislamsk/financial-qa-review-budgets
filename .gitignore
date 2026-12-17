@@ -1,0 +1,8 @@
+*.pdf
+*.png
+*.tif
+__pycache__/
+validated/*.csv
+historical/review_predictions.csv
+historical/disjoint_refit_predictions.csv
+historical/review_results.json
