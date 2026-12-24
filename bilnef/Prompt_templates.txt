@@ -39,3 +39,8 @@ def _template_code_mix(text):
         out = pattern.sub(repl, out)
     return out
 
+
+Model judge (base Qwen3-8B, same user message followed by the answer)
+Judge whether the proposed answer is supported by the supplied evidence. Output only YES or NO.
+
+Proposed answer: {answer}
