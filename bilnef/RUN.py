@@ -1,7 +1,7 @@
 from pathlib import Path
 import subprocess,sys,pandas as pd,numpy as np
 a=Path(__file__).resolve().parent
-for f in ['screen.py','scoring.py']:
+for f in ['screen.py','scoring.py','models.py']:
  subprocess.run([sys.executable,'-B',str(a/f)],cwd=a,check=True)
 o=a/'results'
 def read(f):return pd.read_csv(a/f)

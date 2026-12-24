@@ -191,6 +191,25 @@ for x0,t0 in [(1.5,'English'),(5.5,'Template-mixed'),(9,'FinanceBench')]:ax.text
 P=ax.get_position();ax.set_position([.235,P.y0,.66,P.height-.02]);cb=f.colorbar(im,cax=f.add_axes([.915,P.y0,.014,P.height-.02]));cb.set_label('Points relative to rule count');cb.outline.set_visible(False)
 ax.text(-.35,1.11,'C',transform=ax.transAxes,fontsize=10.5,fontweight='bold');ax.text(-.318,1.115,'Unchecked mismatches (%) by error label',transform=ax.transAxes,fontsize=8.5,fontweight='bold')
 out(f,5)
+# ---------- Figure 6
+am=read('all_models');lg=pd.read_csv(O/'language.csv');MN={'Qwen3-8B-SFT':'Qwen3-8B, fine-tuned','Qwen3-14B-SFT':'Qwen3-14B, fine-tuned','gpt-5.4-mini-2026-03-17':'GPT-5.4 mini','gpt-5.6-luna':'GPT-5.6 luna','gpt-5.6-sol':'GPT-5.6 sol','gpt-5.6-terra':'GPT-5.6 terra','Qwen3-14B':'Qwen3-14B *','Qwen3-8B':'Qwen3-8B *','Phi-3.5-mini-instruct':'Phi-3.5-mini *','SmolLM2-1.7B-Instruct':'SmolLM2-1.7B *'};ks=list(MN)
+f=plt.figure(figsize=(7.1,4.1));g=f.add_gridspec(1,2,wspace=.08,left=.215,right=.985,top=.86,bottom=.13)
+ax=f.add_subplot(g[0]);ax.axvline(0,color=ink,lw=.8)
+for i,k in enumerate(ks):
+ y=len(ks)-i
+ if i%2==0:ax.axhspan(y-.5,y+.5,color='#F5F7F8',lw=0,zorder=0)
+ for l,o,mk in [('english',.17,'o'),('bilingual',-.17,'s')]:
+  z=am[(am.model==k)&(am.lang==l)&(am.screen=='Lite')&(am.metric=='50')].iloc[0];ax.plot([100*z.rl,100*z.rh],[y+o]*2,color=C['Lite'],lw=1.6,solid_capstyle='round');ax.plot(100*z.vs_rules,y+o,mk,ms=4.6,color=C['Lite'],mfc=C['Lite'] if l=='english' else 'white',mew=1.2)
+ax.set(yticks=range(0,len(ks)+1),yticklabels=['All ten',*[MN[k] for k in ks][::-1]],ylim=(-.6,len(ks)+.5),xlabel='BiLNEF-Lite minus rule count (points)\n← fewer unchecked mismatches');ax.tick_params(axis='y',length=0);ax.spines['left'].set_visible(False);ax.set_title('Other models as a warning',loc='left');tag(ax,'A')
+ax.text(-12,0,'not pooled',fontsize=7.2,color=soft,va='center',ha='center')
+ax=f.add_subplot(g[1]);ax.axvline(0,color=ink,lw=.8)
+for i,k in enumerate([*ks,'All ten']):
+ y=len(ks)-i;z=lg[lg.model==k].iloc[0];c=C['Full'] if k!='All ten' else ink
+ if i%2==0:ax.axhspan(y-.5,y+.5,color='#F5F7F8',lw=0,zorder=0)
+ ax.plot([100*z.low,100*z.high],[y,y],color=c,lw=1.8,solid_capstyle='round');ax.plot(100*z['diff'],y,'D' if k=='All ten' else 'o',ms=5,color=c)
+ax.set(yticks=[],ylim=(-.6,len(ks)+.5),xlabel='Mixed minus English mismatches (points)\nmore mismatches in mixed form →');ax.spines['left'].set_visible(False);ax.set_title('Same 182 questions, two forms',loc='left');tag(ax,'B')
+f.legend([plt.Line2D([],[],marker='o',color=C['Lite'],lw=1.5,ms=4.6),plt.Line2D([],[],marker='s',color=C['Lite'],mfc='white',lw=1.5,ms=4.6)],['English','Template-mixed'],loc='upper left',bbox_to_anchor=(.005,.99))
+out(f,6)
 # ---------- Figure S1
 f,axs=plt.subplots(2,2,figsize=(7.1,6.3));f.subplots_adjust(left=.115,right=.985,top=.95,bottom=.075,hspace=.4,wspace=.42);a,b,c,e=axs.flat
 ct=pd.read_csv(O/'contrasts.csv');u=ct[(ct['size']=='14B')&(ct.stratum=='all')].set_index('score');a.axvline(0,color=ink,lw=.8)
