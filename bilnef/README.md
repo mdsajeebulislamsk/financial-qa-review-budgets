@@ -25,7 +25,7 @@ This takes about half a minute and rewrites the tables and figures in `results/`
 | `single_model.csv.gz`, `external_single.csv.gz` | Token probability, repeated samples and model judge |
 | `evidence_share.csv.gz` | Share of the report text that reached each prompt |
 | `matched.csv.gz` | Scoring diagnostics on TAT-QA |
-| `checked_ratings.csv` | Counts of final verdicts on the two checked FinanceBench sheets |
+| `checked_ratings.csv` | Paired verdict counts for the two FinanceBench raters |
 | `aggregate.csv` | Counts from an earlier 300-answer specialist record, not used in the results |
 | `timings.csv`, `runtime.csv` | Measured generation time |
 
@@ -36,7 +36,8 @@ This takes about half a minute and rewrites the tables and figures in `results/`
 - `wrong`: primary automatic label. `strict_wrong` and `scale_wrong` are stricter versions. `tat_em` is 1 for a TAT-QA exact match.
 - `form_wrong`: form-tolerant label, defined in `labels.py`. It accepts the right value written in another form.
 - `core_wrong`: core-answer label for FinanceBench.
-- `checked_wrong`: FinanceBench verdicts drafted by a generative AI tool and checked by two volunteers. These are not independent human ratings. `checked_clear` leaves out seven undecided items.
+- `checked_wrong`: secondary human label for the 150 FinanceBench rerun answers. The authors report that the two volunteers worked independently. An answer counts as correct only if both raters marked it correct (68 answers). All other answers count as wrong (82). No third rater adjudicated disagreements.
+- `checked_clear`: the same rule after excluding the seven answers for which at least one rater selected “Cannot decide”. The field names are unchanged for compatibility. See the [rerun plan and correction](external_v2_plan.md).
 
 ## Code
 

@@ -24,4 +24,6 @@ The self-consistency samples used one seed for all questions, which ties the sam
 
 ## Amendment, 25 December 2026, after all other results were known
 
-Independent human ratings were not obtained. A generative AI tool drafted verdicts for the 150 answers, and two volunteers checked and in places changed them. These are reported as a secondary label (`checked_wrong`), not as the main label planned above. An answer is correct only if both final sheets say Correct. `checked_clear` leaves out items with an undecided verdict or a conflict on that rule. No screen was changed after scoring.
+**Correction to the rating description, 25 December 2026.** After consulting the two raters, the authors corrected the earlier description of how the verdicts were obtained. According to the authors, two volunteers worked independently, each rating all 150 rerun answers against the supplied report passages. Both reported assigning the verdicts themselves.
+
+The original plan called for third-party adjudication of disagreements. The analysis used the two submitted ratings without adjudication, so the human label remains secondary (`checked_wrong`). Both raters marked 68 answers correct. All other answers counted as wrong. They chose the same verdict on 143 answers. The sensitivity analysis (`checked_clear`) excluded seven answers with at least one undecided verdict. No screen was changed after scoring. This correction changes no ratings, scoring rules, estimates or intervals.

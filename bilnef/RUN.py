@@ -21,7 +21,7 @@ assert np.allclose(read('results/locked.csv').iloc[0,-3:].values,[-.015154364787
 f=read('external_first.csv.gz');assert len(e)==len(f)==150 and f.wrong.sum()==138 and e.wrong.sum()==130 and e.core_wrong.sum()==93
 assert read('results/pairs.csv').flip.sum()==12
 assert read('results/matrix.csv').iloc[2,1]==81
-# Consistency of the two AI-drafted, volunteer-checked rating sheets
+# Agreement between the two FinanceBench raters before combining verdicts
 k=read('checked_ratings.csv').iloc[:,1:].values;pa,pb=np.repeat(np.indices((4,4)).reshape(2,-1),k.ravel(),axis=1)
 def agree(u,v):
  n=len(u);t=np.zeros((4,4));np.add.at(t,(u,v),1);po=np.trace(t)/n;s=t.sum(0)+t.sum(1);p=s/(2*n);f=lambda e:(po-e)/(1-e)
