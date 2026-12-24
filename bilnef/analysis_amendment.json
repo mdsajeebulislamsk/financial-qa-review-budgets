@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-15T20:48:19.702897+00:00",
+  "reason": "Initial scoring stopped before any result export because rank-metric bootstrap did not index the scores by the resampled row indices. Index both outcomes and scores by the same indices as specified in the frozen endpoint.",
+  "serialization": "Represent undefined conditional risks as JSON null when no items pass.",
+  "unchanged": "Cohort, generator outputs, comparisons, fitted detector, estimands, quotas, bootstrap draws and decision rules.",
+  "sha256_original_evaluator": "e4997c98c6a1e92817a6c4ae2f90f985f4c8a33ddaa4c666198c3fd792d587e5",
+  "sha256_corrected_evaluator": "56f9237f1e30a480180a84ae09929544f50c04a2b9cefdc7e9f83c9605536192",
+  "diff": [
+    "--- ",
+    "+++ ",
+    "@@ -96,7 +96,7 @@",
+    "             if np.unique(yy).size != 2:",
+    "                 continue",
+    "             for k, score in scores.items():",
+    "-                comps[k].append(rank_metrics(yy, score))",
+    "+                comps[k].append(rank_metrics(yy, score[ids]))",
+    "             deltas.append(risk_at(yy, scores[\"raw_forest\"][ids], .5)[\"risk\"]",
+    "                           - risk_at(yy, scores[\"guard\"][ids], .5)[\"risk\"])",
+    "         result[\"ranks_ci\"] = {k: interval(v) for k, v in comps.items()}",
+    "@@ -148,6 +148,7 @@",
+    "               \"paired_labels\": [{\"english\": int(a), \"mixed\": int(b), \"n\": int(n)}",
+    "                                 for (a,b),n in sorted(pair.items())],",
+    "               \"total_generation_episodes\": len(rows)}",
+    "+    result = json.loads(json.dumps(result), parse_constant=lambda _: None)",
+    "     target = DATA / \"locked_results.json\"",
+    "     target.write_text(json.dumps(result, indent=2, allow_nan=False) + \"\\n\", encoding=\"utf8\")",
+    "     kept = [\"row_id\", \"sid\", \"dataset\", \"group\", \"variant\", \"wrong\", \"strict_wrong\", \"exact_match\","
+  ]
+}

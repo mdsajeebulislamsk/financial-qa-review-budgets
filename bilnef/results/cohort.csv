@@ -1,0 +1,13 @@
+model,dataset,language,n
+Qwen3-14B-SFT,FinQA,bilingual,16
+Qwen3-14B-SFT,FinQA,english,55
+Qwen3-14B-SFT,TAT-QA,bilingual,166
+Qwen3-14B-SFT,TAT-QA,english,763
+Qwen3-8B-SFT,FinQA,bilingual,16
+Qwen3-8B-SFT,FinQA,english,55
+Qwen3-8B-SFT,TAT-QA,bilingual,166
+Qwen3-8B-SFT,TAT-QA,english,763
+gpt-5.4-mini-2026-03-17,FinQA,bilingual,16
+gpt-5.4-mini-2026-03-17,FinQA,english,55
+gpt-5.4-mini-2026-03-17,TAT-QA,bilingual,166
+gpt-5.4-mini-2026-03-17,TAT-QA,english,763

@@ -1,0 +1,70 @@
+{
+  "local_lock_created_utc": "2026-12-15T20:42:47.445554+00:00",
+  "hashes": {
+    "heldout_manifest.csv": "f104507357c8045b55ea1bdbf07471f4d70844aeaf84da27c4dbdaf7b55b5fc0",
+    "inference_prompts.jsonl": "4c06b66668ec53bb7fa5a30b2517a5598a0f55ee2485734acdc2e8ce70da0670",
+    "sealed_reference_answers.csv": "950b2c15b3caa52b10e78ac06b2c834e3d639e682ad3effe4f9a219a14b8c05b",
+    "benchmark_context.jsonl": "b5fce05b265d2456bb9077e298dc1a0e2380de715b9716ec60208a46a5414a53",
+    "audit_manifest_private.csv": "1986ce23dc9c25efafd6f18262b7603273eb75d3df1d6ad214d2bcf8b848c55f"
+  },
+  "archived_training_matrix_sha256": "676aa7d4c5495e0a8572e82a85f504f3607cdd01be76ba5139d516a4fc5effc0",
+  "historical_manifest_sha256": "b6a4a1da3d09419ef1efc261e40755a12e81e18bbaed1ad812d635fc3ee9dbcb",
+  "primary_partition": "english-original",
+  "primary_endpoint": "risk of raw forest minus guard, at floor(0.5*n) reviewed",
+  "secondary": "raw/calibrated/guard AUC, AP, AURC, risk at 25%, 50%, 75%, Brier/ECE; paired language disagreement",
+  "bootstrap": {
+    "reps": 2500,
+    "seed": 20260726,
+    "unit": "company-year or exact-context-linked table-text bundle"
+  },
+  "setting": "Out-of-archive benchmark follow-up. Runtime differs from historical bitsandbytes generation.",
+  "selection": {
+    "seed": 73117,
+    "all_eligible_english_parents": 818,
+    "sampled_bilingual_variants": 182,
+    "distinct_groups": 151,
+    "excluded": "All source training/development groups and all groups in the two historical manifests.",
+    "audit": "150 mixed and 150 English responses from different parents, sampled before outcomes"
+  },
+  "runtime": {
+    "base_revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "base_quantization": "Q4_K_M",
+    "adapter_export": "F16",
+    "server_version": "b13342",
+    "input_cap": 1400,
+    "new_token_cap": 192,
+    "temperature": 0.0,
+    "parallel_slots": 8,
+    "seed": 73117,
+    "enable_thinking": "archived chat-template default",
+    "adapter_safetensors_sha256": "0c78653545cbcd76d1bead3f29e9e8defc43721dfda6875e4cb2b7080727c28f",
+    "base_gguf_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "adapter_gguf_sha256": "b6e80de54d29fd6a9ab031141c869fd7e63436eb7415f87e1ba6912edf44aa3b"
+  },
+  "counts_by_arm": [
+    {
+      "variant": "bengali-english-template",
+      "dataset": "FinQA",
+      "n": 16,
+      "groups": 13
+    },
+    {
+      "variant": "bengali-english-template",
+      "dataset": "TAT-QA",
+      "n": 166,
+      "groups": 106
+    },
+    {
+      "variant": "english-original",
+      "dataset": "FinQA",
+      "n": 55,
+      "groups": 24
+    },
+    {
+      "variant": "english-original",
+      "dataset": "TAT-QA",
+      "n": 763,
+      "groups": 127
+    }
+  ]
+}
