@@ -19,6 +19,7 @@ This takes about half a minute and rewrites the tables and figures in `results/`
 |---|---|
 | `history.csv.gz` | 300 earlier answers used to fit the forests |
 | `test.csv.gz` | 818 English and 182 mixed questions, one row per question and model |
+| `all_models.csv.gz` | 10,000 answers from ten models, with panel votes. A model has no vote on itself |
 | `external.csv.gz` | 150 FinanceBench answers, rerun with complete passages |
 | `external_first.csv.gz` | First FinanceBench run |
 | `single_model.csv.gz`, `external_single.csv.gz` | Token probability, repeated samples and model judge |
@@ -38,6 +39,6 @@ This takes about half a minute and rewrites the tables and figures in `results/`
 
 ## Code
 
-`screen.py` compares the screens, `scoring.py` tests the scoring rules and `plots.py` draws the figures. The Bengali font is under the license in `fonts/`.
+`screen.py` compares the screens, `models.py` compares ten models and the two question forms, `review.py` holds the shared functions, `scoring.py` tests the scoring rules and `plots.py` draws the figures. The Bengali font is under the license in `fonts/`.
 
 Model responses, report passages and individual rating sheets are not included. Get the source questions from FinQA, TAT-QA and FinanceBench.
