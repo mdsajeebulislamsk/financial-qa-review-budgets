@@ -6,6 +6,7 @@ A=Path(__file__).resolve().parent;O=A/'results';O.mkdir(exist_ok=True)
 read=lambda n:pd.read_csv(A/(n+'.csv.gz'))
 h=read('history');d=read('test');T='Qwen3-8B-SFT'
 e=read('external');e1=read('external_first');e1['language']='external_first'
+d=d.merge(pd.read_csv(A/'all_models.csv.gz')[['model','row_id','form_wrong']],on=['model','row_id'],how='left',validate='1:1')
 d=pd.concat([d,e,e1],ignore_index=True)
 L='is_english is_bengali is_bilingual prediction_len prediction_word_count question_len answer_empty answer_too_verbose bengali_char_ratio_prediction english_char_ratio_prediction prediction_question_overlap computed_answer_requires_verification'.split()
 E='context_len evidence_len unsupported_numeric_answer question_evidence_overlap prediction_evidence_overlap tfidf_pred_context_sim tfidf_question_context_sim'.split()
@@ -50,7 +51,7 @@ rows=[];perm=[];seeds=[];panel=[];curves=[];signals=[]
 for (m,l),q in list(d.groupby(['model','language'])):
  if m!=T and l!='english':continue
  print(m,l,len(q),flush=True)
- for label in (['wrong','strict_wrong','scale_wrong','tat_em'] if m==T and l in ('english','bilingual') else (['wrong','core_wrong']+(['checked_wrong','checked_clear'] if l=='external' else []) if l.startswith('external') else ['wrong'])):
+ for label in (['wrong','form_wrong','strict_wrong','scale_wrong','tat_em'] if m==T and l in ('english','bilingual') else (['wrong','core_wrong']+(['checked_wrong','checked_clear'] if l=='external' else []) if l.startswith('external') else ['wrong'])):
   x=q.dropna(subset=[label]);i=x.index;y=x[label].values.astype(int)
   if label=='tat_em':y=1-y
   w=boot(x)

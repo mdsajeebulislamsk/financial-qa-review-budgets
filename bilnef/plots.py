@@ -180,19 +180,19 @@ def spread(d,gap):
 for side,xx,ha in [(0,-.1,'right'),(2,2.08,'left')]:
  for k,y in spread({k:v[side] for k,v in lab.items()},3.3).items():ax.text(xx,y,f'{sh[k].replace(chr(10)," ")+"  " if side else ""}{lab[k][side]:.1f}',ha=ha,va='center',fontsize=7.2,color=C[k])
 ax.set(xlim=(-.62,4.3),ylim=(26,94),xticks=[0,1,2],xticklabels=['Auto-\nmatic','Core\nanswer','AI-drafted,\nchecked'],ylabel='Unchecked mismatches (%)');ax.set_title('FinanceBench, n = 150',loc='left');tag(ax,'B')
-ax=f.add_subplot(g[1,:]);ks=['Lite','Full','NLL','Self4R','NLL+14B','NLL+Panel'];cols=[('english','wrong','Primary'),('english','strict_wrong','Strict'),('english','scale_wrong','Scale\nmarker'),('english','tat_em','TAT-QA\nEM'),('bilingual','wrong','Primary'),('bilingual','strict_wrong','Strict'),('bilingual','scale_wrong','Scale\nmarker'),('bilingual','tat_em','TAT-QA\nEM'),('external','wrong','Auto-\nmatic'),('external','core_wrong','Core\nanswer'),('external','checked_wrong','AI draft,\nchecked')]
+ax=f.add_subplot(g[1,:]);ks=['Lite','Full','NLL','Self4R','NLL+14B','NLL+Panel'];cols=[('english','wrong','Primary'),('english','form_wrong','Form-\ntolerant'),('english','strict_wrong','Strict'),('english','scale_wrong','Scale\nmarker'),('english','tat_em','EM'),('bilingual','wrong','Primary'),('bilingual','form_wrong','Form-\ntolerant'),('bilingual','strict_wrong','Strict'),('bilingual','scale_wrong','Scale\nmarker'),('bilingual','tat_em','EM'),('external','wrong','Auto-\nmatic'),('external','core_wrong','Core\nanswer'),('external','checked_wrong','Checked')]
 Z=np.array([[100*(met(l,q,k).value-met(l,q,'Rules').value) for l,q,_ in cols] for k in ks]);im=ax.imshow(Z,cmap='RdBu_r',vmin=-26,vmax=26,aspect='auto')
 for i,k in enumerate(ks):
  for j,(l,q,_) in enumerate(cols):ax.text(j,i,f'{100*met(l,q,k).value:.1f}',ha='center',va='center',fontsize=7.6,color='white' if abs(Z[i,j])>17 else ink)
-ax.set(xticks=range(11),xticklabels=[c[2] for c in cols],yticks=range(len(ks)),yticklabels=[N[k].replace(' (panel + rules)','') for k in ks]);ax.tick_params(length=0)
+ax.set(xticks=range(13),xticklabels=[c[2] for c in cols],yticks=range(len(ks)),yticklabels=[N[k].replace(' (panel + rules)','') for k in ks]);ax.tick_params(length=0)
 for sp in ax.spines.values():sp.set_visible(False)
-for v in (3.5,7.5):ax.axvline(v,color='white',lw=5)
-for x0,t0 in [(1.5,'English'),(5.5,'Template-mixed'),(9,'FinanceBench')]:ax.text(x0,-.62,t0,ha='center',va='bottom',fontsize=8,fontweight='bold')
+for v in (4.5,9.5):ax.axvline(v,color='white',lw=5)
+for x0,t0 in [(2,'English'),(7,'Template-mixed'),(11,'FinanceBench')]:ax.text(x0,-.62,t0,ha='center',va='bottom',fontsize=8,fontweight='bold')
 P=ax.get_position();ax.set_position([.235,P.y0,.66,P.height-.02]);cb=f.colorbar(im,cax=f.add_axes([.915,P.y0,.014,P.height-.02]));cb.set_label('Points relative to rule count');cb.outline.set_visible(False)
 ax.text(-.35,1.11,'C',transform=ax.transAxes,fontsize=10.5,fontweight='bold');ax.text(-.318,1.115,'Unchecked mismatches (%) by error label',transform=ax.transAxes,fontsize=8.5,fontweight='bold')
 out(f,5)
 # ---------- Figure 6
-am=read('all_models');lg=pd.read_csv(O/'language.csv');MN={'Qwen3-8B-SFT':'Qwen3-8B, fine-tuned','Qwen3-14B-SFT':'Qwen3-14B, fine-tuned','gpt-5.4-mini-2026-03-17':'GPT-5.4 mini','gpt-5.6-luna':'GPT-5.6 luna','gpt-5.6-sol':'GPT-5.6 sol','gpt-5.6-terra':'GPT-5.6 terra','Qwen3-14B':'Qwen3-14B *','Qwen3-8B':'Qwen3-8B *','Phi-3.5-mini-instruct':'Phi-3.5-mini *','SmolLM2-1.7B-Instruct':'SmolLM2-1.7B *'};ks=list(MN)
+am=read('all_models');am=am[am.label=='form_wrong'];lg=pd.read_csv(O/'language.csv');lg=lg[lg.label=='form_wrong'];MN={'Qwen3-8B-SFT':'Qwen3-8B, fine-tuned','Qwen3-14B-SFT':'Qwen3-14B, fine-tuned','gpt-5.4-mini-2026-03-17':'GPT-5.4 mini','gpt-5.6-luna':'GPT-5.6 luna','gpt-5.6-sol':'GPT-5.6 sol','gpt-5.6-terra':'GPT-5.6 terra','Qwen3-14B':'Qwen3-14B *','Qwen3-8B':'Qwen3-8B *','Phi-3.5-mini-instruct':'Phi-3.5-mini *','SmolLM2-1.7B-Instruct':'SmolLM2-1.7B *'};ks=list(MN)
 f=plt.figure(figsize=(7.1,4.1));g=f.add_gridspec(1,2,wspace=.08,left=.215,right=.985,top=.86,bottom=.13)
 ax=f.add_subplot(g[0]);ax.axvline(0,color=ink,lw=.8)
 for i,k in enumerate(ks):
@@ -201,7 +201,7 @@ for i,k in enumerate(ks):
  for l,o,mk in [('english',.17,'o'),('bilingual',-.17,'s')]:
   z=am[(am.model==k)&(am.lang==l)&(am.screen=='Lite')&(am.metric=='50')].iloc[0];ax.plot([100*z.rl,100*z.rh],[y+o]*2,color=C['Lite'],lw=1.6,solid_capstyle='round');ax.plot(100*z.vs_rules,y+o,mk,ms=4.6,color=C['Lite'],mfc=C['Lite'] if l=='english' else 'white',mew=1.2)
 ax.set(yticks=range(0,len(ks)+1),yticklabels=['All ten',*[MN[k] for k in ks][::-1]],ylim=(-.6,len(ks)+.5),xlabel='BiLNEF-Lite minus rule count (points)\n← fewer unchecked mismatches');ax.tick_params(axis='y',length=0);ax.spines['left'].set_visible(False);ax.set_title('Other models as a warning',loc='left');tag(ax,'A')
-ax.text(-12,0,'not pooled',fontsize=7.2,color=soft,va='center',ha='center')
+ax.text(-14,0,'not pooled',fontsize=7.2,color=soft,va='center',ha='center')
 ax=f.add_subplot(g[1]);ax.axvline(0,color=ink,lw=.8)
 for i,k in enumerate([*ks,'All ten']):
  y=len(ks)-i;z=lg[lg.model==k].iloc[0];c=C['Full'] if k!='All ten' else ink

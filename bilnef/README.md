@@ -34,11 +34,12 @@ This takes about half a minute and rewrites the tables and figures in `results/`
 ## Error labels
 
 - `wrong`: primary automatic label. `strict_wrong` and `scale_wrong` are stricter versions. `tat_em` is 1 for a TAT-QA exact match.
+- `form_wrong`: form-tolerant label, defined in `labels.py`. It accepts the right value written in another form.
 - `core_wrong`: core-answer label for FinanceBench.
 - `checked_wrong`: FinanceBench verdicts drafted by a generative AI tool and checked by two volunteers. These are not independent human ratings. `checked_clear` leaves out seven undecided items.
 
 ## Code
 
-`screen.py` compares the screens, `models.py` compares ten models and the two question forms, `review.py` holds the shared functions, `scoring.py` tests the scoring rules and `plots.py` draws the figures. The Bengali font is under the license in `fonts/`.
+`screen.py` compares the screens, `models.py` compares ten models and the two question forms, `review.py` holds the shared functions, `rules.py` computes the rule count from a question, report and answer, `scoring.py` tests the scoring rules and `plots.py` draws the figures. The Bengali font is under the license in `fonts/`.
 
 Model responses, report passages and individual rating sheets are not included. Get the source questions from FinQA, TAT-QA and FinanceBench.
