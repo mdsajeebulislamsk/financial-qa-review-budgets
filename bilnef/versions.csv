@@ -1,0 +1,11 @@
+model,returned,first_utc,invalid,output_tokens
+gpt-5.4-mini-2026-03-17,gpt-5.4-mini-2026-03-17,2026-12-17T22:04:33.469431+00:00,0,42225
+gpt-5.6-luna,gpt-5.6-luna,2026-12-17T22:04:30.556813+00:00,0,42302
+gpt-5.6-sol,gpt-5.6-sol,2026-12-17T22:06:39.188938+00:00,0,41188
+gpt-5.6-terra,gpt-5.6-terra,2026-12-17T22:04:25.389121+00:00,0,40589
+Phi-3.5-mini-instruct,Phi-3.5-mini-instruct,,167,79847
+Qwen3-14B-SFT,Qwen3-14B-SFT,,0,11765
+Qwen3-14B,Qwen3-14B,,1,43803
+Qwen3-8B-SFT,Qwen3-8B-SFT,,0,23277
+Qwen3-8B,Qwen3-8B,,0,40455
+SmolLM2-1.7B-Instruct,SmolLM2-1.7B-Instruct,,114,75122

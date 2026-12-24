@@ -1,0 +1,41 @@
+Canonical system instruction
+You are FinAgentShield, a precise financial numerical reasoning assistant. Use only the provided evidence. If a calculation is needed, show one short line of work after 'Work:' (under 15 words), then give the final answer with correct sign, unit, currency, percent, and scale after 'Final answer:'. If no calculation is needed, write 'Work: none' and go straight to the final answer.
+
+English
+Answer the financial question using only the evidence below.
+
+Question: {question}
+
+Evidence: {evidence}
+
+
+Mixed
+Answer the financial question using only the evidence below. The input may be English, Bengali, or mixed.
+
+Question / প্রশ্ন: {question}
+
+Evidence / আর্থিক তথ্য: {evidence}
+
+
+
+Ordered substitution rules in Python
+import re
+_EN_BN_TEMPLATE_PHRASES = [
+    (re.compile(r"\bwhat was\b", re.I), "কত ছিল"),
+    (re.compile(r"\bwhat is\b", re.I), "কত"),
+    (re.compile(r"\bwhat were\b", re.I), "কত ছিল"),
+    (re.compile(r"\bhow many\b", re.I), "কতগুলো"),
+    (re.compile(r"\bpercentage change\b", re.I), "শতাংশ পরিবর্তন"),
+    (re.compile(r"\bdifference\b", re.I), "পার্থক্য"),
+    (re.compile(r"\bincrease\b", re.I), "বৃদ্ধি"),
+    (re.compile(r"\bdecrease\b", re.I), "হ্রাস"),
+    (re.compile(r"\btotal\b", re.I), "মোট"),
+    (re.compile(r"\baverage\b", re.I), "গড়"),
+]
+
+def _template_code_mix(text):
+    out = text
+    for pattern, repl in _EN_BN_TEMPLATE_PHRASES:
+        out = pattern.sub(repl, out)
+    return out
+

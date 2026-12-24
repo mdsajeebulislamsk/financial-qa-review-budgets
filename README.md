@@ -4,6 +4,15 @@
 
 The computational release [v1.0.0](https://doi.org/10.5281/zenodo.25361711) is archived on Zenodo. Cite this version for the published analysis inputs.
 
+## Contents
+
+- [`bilnef/`](bilnef/) holds the data and code for "BiLNEF: Screening LLM answers to bilingual English–Bengali financial questions with interpretable features". It has its own README and runs on its own.
+- `historical/`, `validated/`, `validation_src/` and `reproduce.py` are the earlier analyses archived as v1.0.0. The rest of this page describes them.
+
+Both parts use the same 818 English and 182 mixed questions.
+
+## Earlier analyses (v1.0.0)
+
 This repository reproduces analyses of financial question answering on FinQA and TAT-QA from derived data. The pre-specified follow-up comparison uses the adapted Qwen3-8B generator on 818 English questions in 151 recovered groups. Half the answers are referred for review. A further 182 prompts repeat a subset of the questions with Bengali substitutions. The ten configurations answer the same questions, so they do not provide 10,000 independent test cases.
 
 ## Reproduce the analysis

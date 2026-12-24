@@ -1,0 +1,5 @@
+rater_a,Correct,Partly correct,Incorrect,Cannot decide
+Correct,68,0,0,0
+Partly correct,0,5,0,0
+Incorrect,0,3,67,1
+Cannot decide,2,0,1,3

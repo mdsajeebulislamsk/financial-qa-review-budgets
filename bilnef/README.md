@@ -1,0 +1,43 @@
+# BiLNEF
+
+Derived data and analysis code for "BiLNEF: Screening LLM answers to bilingual English–Bengali financial questions with interpretable features".
+
+## Run
+
+Python 3.12. No model weights, API keys or network access are needed.
+
+~~~sh
+pip install -r requirements.txt
+python RUN.py
+~~~
+
+This takes about half a minute and rewrites the tables and figures in `results/`.
+
+## Data
+
+| File | Content |
+|---|---|
+| `history.csv.gz` | 300 earlier answers used to fit the forests |
+| `test.csv.gz` | 818 English and 182 mixed questions, one row per question and model |
+| `external.csv.gz` | 150 FinanceBench answers, rerun with complete passages |
+| `external_first.csv.gz` | First FinanceBench run |
+| `single_model.csv.gz`, `external_single.csv.gz` | Token probability, repeated samples and model judge |
+| `evidence_share.csv.gz` | Share of the report text that reached each prompt |
+| `matched.csv.gz` | Scoring diagnostics on TAT-QA |
+| `checked_ratings.csv` | Counts of final verdicts on the two checked FinanceBench sheets |
+| `aggregate.csv` | Counts from an earlier 300-answer specialist record, not used in the results |
+| `timings.csv`, `runtime.csv` | Measured generation time |
+
+`row_id` identifies a prompt and `group` the source used for resampling. `vote0` to `vote3` are 1 when SmolLM2, Phi, Qwen3-8B or Qwen3-14B disagrees with the screened answer. `NLL` is the mean negative log probability from a repeat pass. `s1` to `s4` are 1 when a repeated sample differs. Files with `_plan` in the name, and `plan.md`, are the dated analysis plans with their amendments.
+
+## Error labels
+
+- `wrong`: primary automatic label. `strict_wrong` and `scale_wrong` are stricter versions. `tat_em` is 1 for a TAT-QA exact match.
+- `core_wrong`: core-answer label for FinanceBench.
+- `checked_wrong`: FinanceBench verdicts drafted by a generative AI tool and checked by two volunteers. These are not independent human ratings. `checked_clear` leaves out seven undecided items.
+
+## Code
+
+`screen.py` compares the screens, `scoring.py` tests the scoring rules and `plots.py` draws the figures. The Bengali font is under the license in `fonts/`.
+
+Model responses, report passages and individual rating sheets are not included. Get the source questions from FinQA, TAT-QA and FinanceBench.

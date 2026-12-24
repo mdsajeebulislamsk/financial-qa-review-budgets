@@ -1,0 +1,23 @@
+{
+  "model_selection": "4-fold grouped CV on historical proper subset only",
+  "leaf_ap": {
+    "2": 0.6831635426557686,
+    "5": 0.70602495858335,
+    "10": 0.7034836273588733
+  },
+  "selected_min_samples_leaf": 5,
+  "threshold": 0.3236421049580827,
+  "historical_fit_rows": 219,
+  "historical_fit_groups": 176,
+  "historical_calibration_rows": 81,
+  "historical_calibration_groups": 59,
+  "hashes": {
+    "build_locked_cohort.py": "7d99c18cda196602138519aff5157ed3f8928e4205b39c51c39ff8f24c36b361",
+    "run_locked_inference.py": "a0e61b55f271b8b9db4d8e54a851827e2dbcd0378b7709612280abd3c60054df",
+    "evaluate_locked.py": "e4997c98c6a1e92817a6c4ae2f90f985f4c8a33ddaa4c666198c3fd792d587e5",
+    "prepare_archive.py": "12a8ca05a79afb4fdd88d8a0e722886600c6e5113f1d16e1f5e198a3cd9ea622",
+    "analyze_review.py": "5f3dbe0df8ca74e617f41e3e3391006e3075cb68714554359d7fb22e6381b27c",
+    "frozen_detector.joblib": "bce15c1b1934dd0b3990f9012a3cf2e9960e1374cb13526a5f5dd00e19ef4ecd",
+    "cohort_lock.json": "bd8263ec3dc49659fecede4cd0f10724f2f6b1c5f8a6d2eb29a07fc591a8b998"
+  }
+}

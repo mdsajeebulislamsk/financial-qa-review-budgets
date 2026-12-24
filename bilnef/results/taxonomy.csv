@@ -1,0 +1,8 @@
+sample,flag,n
+opposite,tolerance,1
+opposite,unmarked scalar,80
+other,base scale sensitive,10
+other,list,5
+other,tolerance,1
+other,unmarked scalar,42
+other,unresolved,23
